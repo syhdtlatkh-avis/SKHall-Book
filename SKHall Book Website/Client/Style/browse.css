@@ -1,0 +1,472 @@
+@import url('https://fonts.googleapis.com/css2?family=Tenor+Sans&display=swap');
+
+:root {
+    --text: #000000;
+    --background: #ffffff;
+    --primary: #0d563f;
+    --secondary: #09a77e;
+    --accent: #e5fce2;
+}
+
+.browse-container {
+    padding: 20px 40px;
+}
+
+.vendor-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.vendor-title {
+    text-align: left;
+    color: var(--primary);
+    padding-bottom: 10px;
+    border-bottom: 3px solid var(--primary);
+}
+
+.halls-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.hall-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid lightgrey;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: transform 0.3s ease-in-out;
+    background-color: white;
+}
+
+.hall-card:hover {
+    transform: scale(1.02);
+    outline: 2px solid var(--secondary);
+}
+
+.hall-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: fill;
+    background-color: lightgray; /* incase image xde */
+}
+
+.hall-details {
+    padding: 15px;
+    text-align: left;
+}
+
+.hall-name {
+    margin: 0 0 10px 0;
+    font-size: 1.2rem;
+    color: var(--primary);
+}
+
+.hall-desc {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text);
+    line-height: 1.4;
+    white-space: pre-line;
+}
+
+@media (max-width: 1200px) {
+
+    .browse-container {
+    padding: 20px 20px;
+    }
+
+    .halls-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+
+    .halls-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+
+    .halls-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Hall Overlay Styles */
+.overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(128, 128, 128, 0.65);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+}
+
+.overlay.show {
+    opacity: 1;
+}
+
+.overlay-container {
+    width: 80%;
+    height: 90%;
+    background-color: var(--background);
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+}
+
+.overlay-header {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 20px;
+    border-bottom: 1px solid var(--primary);
+    background-color: var(--accent);
+    border-radius: 4px 4px 0 0;
+}
+
+.overlay-header h2 {
+    margin: 0;
+    color: var(--primary);
+}
+
+.close-btn {
+    color: black;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: scale(1.3);
+    transition: color 0.3s ease-in-out;
+}
+
+.close-btn:hover {
+    color: var(--secondary);
+}
+
+.overlay-body {
+    display: flex;
+}
+
+.left-panel, .right-panel {
+    flex: 1;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.overlay-carousel {
+    width: 100%;
+    height: 300px;
+    margin-bottom: 20px;
+    border-radius: 4px;
+    position: relative;
+    border: 3px solid var(--primary);
+}
+
+.carousel-images {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.carousel-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.carousel-img.active {
+    opacity: 1;
+}
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    padding: 5px;
+    cursor: pointer;
+    border-radius: 50%;
+    z-index: 2;
+    transition: background-color 0.3s ease-in-out;
+    display: flex;
+}
+
+.carousel-btn:hover {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+.prev-btn { 
+    left: 10px;
+}
+
+.next-btn { 
+    right: 10px; 
+}
+
+.carousel-indicators {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 2;
+}
+
+.indicator {
+    width: 10px;
+    height: 10px;
+    background-color: var(--accent);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.3s ease-in-out;
+    border: 2px solid var(--primary);
+}
+
+.indicator.active {
+    background-color: var(--secondary);
+}
+
+.hall-info-content h3 {
+    color: var(--primary);
+    margin-top: 0;
+}
+
+.info-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.overlay-address {
+    flex: 1;
+    min-width: 0;
+}
+
+.hall-info-content p {
+    line-height: 1.6;
+}
+
+.map-container {
+    width: 100%;
+    height: 300px;
+    border-radius: 4px;
+    border: 3px solid var(--primary);
+}
+
+.date-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.date-section label {
+    font-weight: bold;
+    font-size: 0.9rem;
+    color: var(--primary);
+}
+
+.date-input {
+    padding: 12px;
+    border: 1px solid lightgrey;
+    border-radius: 4px;
+    font-family: inherit;
+    width: 100%;
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+.single-day-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 5px;
+}
+
+.single-day-option [type="checkbox"] {
+    accent-color: var(--secondary);
+    transform: scale(1.5);
+    cursor: pointer;
+}
+
+.single-day-option label {
+    cursor: pointer;
+}
+
+.date-input:disabled {
+    background-color: lightgrey;
+    cursor: not-allowed;
+    color: grey;
+}
+
+.book-now-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    background-color: var(--secondary);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 10px;
+    border: 1px solid black;
+}
+
+.book-now-btn:hover {
+    background-color: var(--accent);
+    color: var(--text);
+}
+
+@media (max-width: 768px) {
+    .overlay-body {
+        flex-direction: column;
+        overflow-y: auto;
+    }
+    
+    .left-panel, .right-panel {
+        flex: none;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid lightgrey;
+    }
+}
+
+@media (max-width: 380px) {
+    .overlay-container {
+        width: 100%;
+        height: 100%;
+    }
+}
+
+.desc-container {
+    position: relative;
+}
+
+.clamped-text {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    width: 100%;
+    white-space: pre-line;
+}
+
+.read-more-btn {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    background: var(--background);
+    border: none;
+    color: var(--primary);
+    font-weight: bold;
+    cursor: pointer;
+    padding-left: 8px;
+    font-size: inherit;
+    line-height: inherit;
+}
+
+.read-more-btn:hover {
+    color: var(--secondary);
+    text-decoration: underline;
+}
+
+.desc-bubble {
+    display: none;
+    position: absolute;
+    bottom: 100%;
+    right: 0;
+    width: 280px;
+    max-width: 80vw;
+    background-color: var(--background);
+    border: 1px solid var(--primary);
+    padding: 15px;
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    z-index: 100;
+    color: var(--text);
+    font-size: 0.9rem;
+    line-height: 1.4;
+    text-align: left;
+    cursor: default;
+    white-space: pre-line;
+}
+
+.desc-bubble.show {
+    display: block;
+}
+
+/* Ensure confirmation modal text is readable */
+#confirmation-overlay p {
+    margin: 8px 0;
+}
+
+.booking-form {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    overflow: hidden;
+}
+
+/* Payment Method Styles */
+.payment-methods {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.payment-option {
+    border: 1px solid #ccc;
+    padding: 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.3s;
+    font-weight: bold;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.payment-option img {
+    height: 40px;
+    width: auto;
+    object-fit: contain;
+}
+
+.payment-option:hover {
+    border-color: var(--secondary);
+    background-color: var(--accent);
+}
+
+.payment-option.selected {
+    border-color: var(--primary);
+    background-color: var(--secondary);
+    color: white;
+}

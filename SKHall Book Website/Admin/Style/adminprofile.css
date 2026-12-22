@@ -1,0 +1,395 @@
+@import url('https://fonts.googleapis.com/css2?family=Tenor+Sans&display=swap');
+
+/* Styles specific to the Admin Profile Page. */
+
+:root {
+    --text: #000000;
+    --background: #ffffff;
+    --primary: #0d563f;
+    --secondary: #09a77e;
+    --accent: #e5fce2;
+}
+
+/* Page Layout & Background */
+body {
+    margin: 0;
+    font-family: "Tenor Sans", sans-serif;
+    font-weight: 400;
+    background-color: var(--accent);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;;
+}
+
+.title-page {
+    position: absolute;
+    right: 100%;
+    top: 0;
+    margin-right: 20px;
+    background-color: var(--background);
+    padding: 10px 20px;
+    border-radius: 50px;
+    border: 1px solid var(--primary);
+    white-space: nowrap;
+}
+
+.title-page span {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+/* Profile Card Container */
+.profile-container {
+    background-color: var(--background);
+    width: 450px;
+    padding: 20px 15px;
+    border-radius: 4px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    margin: 0 20px 0 20px;
+    border: 1px solid var(--primary);
+    position: relative;
+}
+
+.back-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text);
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
+    text-decoration: none;
+}
+
+.back-btn:hover {
+    color: var(--secondary);
+}
+
+.user-id {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    color: grey;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+/* Avatar & Header Styles */
+.profile-header {
+    text-align: center;
+    margin-top: 30px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.avatar-wrapper {
+    width: 100px;
+    height: 100px;
+    background-color: var(--accent);
+    border-radius: 50%;
+    margin: 0 auto 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid var(--secondary);
+    color: var(--primary);
+    position: relative;
+    overflow: visible;
+}
+
+.avatar-icon {
+    width: 60%;
+    height: 60%;
+}
+
+.edit-avatar-icon {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background-color: var(--secondary);
+    color: white;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    border: 2px solid white;
+    transform: translate(10%, -10%);
+    transition: background-color 0.3s ease;
+}
+
+.edit-avatar-icon:hover {
+    background-color: var(--primary);
+}
+
+.username-wrapper {
+    position: relative;
+    width: 80%;
+    margin: 0 0 15px 0;
+}
+
+/* Form Input Styles */
+.username-input {
+    font-family: inherit;
+    font-size: 1.5rem;
+    color: var(--primary);
+    text-align: center;
+    border: none;
+    border-bottom: 2px solid var(--secondary);
+    background: transparent;
+    margin: 0;
+    width: 100%;
+    outline: none;
+    padding: 5px 40px;
+    font-weight: 700;
+    box-sizing: border-box;
+    transition: all 0.3s ease-in-out;
+}
+
+.username-input:focus {
+    background-color: var(--accent);
+    border-radius: 4px 4px 0 0;
+}
+
+.username-edit-icon {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--secondary);
+    pointer-events: none;
+}
+
+.username-input:focus ~ .username-edit-icon {
+    color: var(--primary);
+}
+
+.profile-info {
+    margin-bottom: 20px;
+    border-radius: 4px;
+    padding: 15px;
+    box-sizing: border-box;
+    border: 1px solid var(--primary);
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    padding: 10px 0;
+    gap: 8px;
+}
+
+.info-item:first-child {
+    padding-top: 0;
+}
+
+.info-item:last-child {
+    padding-bottom: 0;
+}
+
+.label-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.label-container .label {
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.label-edit-icon {
+    color: var(--secondary);
+    width: 16px;
+    height: 16px;
+}
+
+.info-input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid black;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 1rem;
+    box-sizing: border-box;
+    background-color: white;
+    transition: all 0.3s ease-in-out;
+}
+
+.info-input:focus {
+    outline: 2px solid var(--secondary);
+    background-color: var(--accent);
+}
+
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-wrapper .info-input {
+    padding-right: 40px;
+}
+
+.password-toggle-icon {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: grey;
+}
+
+/* Action Buttons (Save/Cancel/Logout) */
+.action-group {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    gap:40px;
+}
+
+.btn {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid black;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.cancel-btn {
+    background-color: white;
+    color: var(--text);
+    text-decoration: none;
+}
+
+.cancel-btn:hover {
+    background-color: red;
+    color: white;
+}
+
+.save-btn {
+    background-color: var(--secondary);
+    color: white;
+    border: 1px solid black;
+}
+
+.save-btn:hover {
+    background-color: var(--accent);
+    color: black ;
+}
+
+.logout-btn-corner {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: auto;
+    padding: 12px 30px;
+    border: 1px solid black;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    background-color: white;
+    color: var(--text);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.logout-btn-corner:hover {
+    background-color: red;
+    color: white;   
+}
+
+@media (max-width: 380px) {
+    .title-page {
+        right: auto;
+        left: 0;
+        top: -60px;
+        margin-right: 0;
+    }
+
+    .avatar-wrapper {
+        width: 70px;
+        height: 70px;
+    }
+
+    .edit-avatar-icon {
+        width: 25px;
+        height: 25px;
+    }
+
+    .edit-avatar-icon svg {
+        scale: 0.8;
+    }
+
+    .username-input {
+        font-size: 1.2rem;
+    }
+
+    .info-input {
+        font-size: 0.9rem;
+    }
+
+    .btn {
+        padding: 10px;
+        font-size: 0.9rem;
+    }
+
+    .logout-btn-corner {
+        font-size: 0.8rem;
+        bottom: 15px;
+        right: 15px;
+    }
+}
+
+/* Logout Confirmation Overlay */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.overlay-content {
+    background-color: var(--background);
+    padding: 30px;
+    border-radius: 8px;
+    border: 1px solid var(--primary);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    text-align: center;
+    max-width: 300px;
+    width: 90%;
+}
+
+.overlay-content h3 {
+    margin-top: 0;
+    color: var(--primary);
+}
+
+.overlay-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+}

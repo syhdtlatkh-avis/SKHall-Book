@@ -1,0 +1,541 @@
+@import url('https://fonts.googleapis.com/css2?family=Tenor+Sans&display=swap');
+
+:root {
+    --text: #000000;
+    --background: #ffffff;
+    --primary: #0d563f;
+    --secondary: #09a77e;
+    --accent: #e5fce2;
+}
+
+
+body {
+    margin: 0;
+    font-family: "Tenor Sans", sans-serif;
+    background-color: var(--background);
+    color: var(--text);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+h1, h2, h3, h4, h5 {
+    font-family: "Tenor Sans", sans-serif;
+    font-weight: 700;
+}
+
+.admin-welcome {
+    color: white;
+    font-size: 1.1rem;
+    font-weight: bold;
+    padding-left: 15px;
+    margin-right: 15px;
+}
+
+.admin-container {
+    display: flex;
+    flex: 1;
+    height: auto;
+    overflow: hidden;
+}
+
+.sidebar {
+    width: 200px;
+    background-color: var(--primary);
+    display: flex;
+    flex-direction: column;
+    border-top: 2px solid rgba(167, 247, 110, 0.2);
+}
+
+.sidebar-btn {
+    display: flex;
+    align-items: center;
+    padding: 15px 15px;
+    color: white;
+    text-decoration: none;
+    transition: all 0.3s ease-in-out;
+    gap: 10px;
+    font-size: 1rem;
+    border-bottom: 2px solid rgba(167, 247, 110, 0.2);
+}
+
+.sidebar-btn svg {
+    height: 24px;
+    width: 24px;
+    min-width: 24px;
+    transition: all 0.3s ease-in-out;
+}
+
+.sidebar-btn:hover {
+    background-color: var(--secondary);
+    font-size: 1.15rem;
+}
+
+.sidebar-btn:hover svg {
+    scale: 1.15;
+}
+
+.sidebar-btn.active {
+    background-color: var(--secondary);
+}
+
+.sidebar-btn.active:hover {
+    font-size: unset;
+}
+
+.sidebar-btn.active:hover svg {
+    scale: unset;
+}
+
+.main-content {
+    flex: 1;
+    background-color: #f4f4f4;
+    padding: 20px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    position: relative;
+}
+
+.title-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 10px;
+    border-bottom: 3px solid var(--primary);
+    margin-bottom: 20px;
+}
+
+.title {
+    text-align: left;
+    color: var(--primary);
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.add-customer-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 15px;
+}
+
+/* --- Customer Management Specific Styles --- */
+
+/* Container for the filter/sort buttons and the search bar */
+.controls-container {
+    display: flex;
+    margin-bottom: 20px;
+    gap: 10px;
+    width: 100%;
+}
+
+.sort-wrapper {
+    position: relative;
+}
+
+.sort-toggle-btn {
+    padding: 4px 10px;
+    height: 34px; 
+    box-sizing: border-box;
+    font-size: 0.9rem;
+    font-weight: normal;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Styles for the popup bubble that contains sorting and filtering options */
+.sort-bubble {
+    display: flex;
+    position: absolute;
+    top: 110%;
+    left: 0;
+    background-color: white;
+    border: 1px solid var(--primary);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    width: 250px;
+    z-index: 100;
+    padding: 15px;
+    flex-direction: column;
+    gap: 15px;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: all 0.3s ease-in-out;
+    visibility: hidden;
+}
+
+.sort-bubble.show {
+    opacity: 1;
+    transform: translateY(0);
+    visibility: visible;
+}
+
+.sort-section {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.sort-section label {
+    font-weight: bold;
+    font-size: 0.9rem;
+    color: var(--primary);
+}
+
+.attribute-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.radio-btn-wrapper input {
+    display: none;
+}
+
+.radio-btn-span {
+    display: inline-block;
+    padding: 6px 10px;
+    border: 1px solid var(--primary);
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: all 0.3s ease-in-out;
+    text-align: center;
+    background-color: white;
+}
+
+.radio-btn-wrapper input:checked + .radio-btn-span {
+    background-color: var(--secondary);
+    color: white;
+    border-color: var(--secondary);
+}
+
+.attribute-buttons .radio-btn-wrapper:hover .radio-btn-span {
+    background-color: var(--secondary);
+    color: white;
+    border-color: var(--secondary);
+    transform: scale(1.1);
+}
+
+.sort-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.sort-buttons .radio-btn-wrapper {
+    flex: 1;
+}
+
+.sort-btn-span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 8px;
+    border: 1px solid black;
+    border-radius: 4px;
+    cursor: pointer;
+    background-color: white;
+    transition: all 0.3s ease-in-out;
+    height: 100%;
+    box-sizing: border-box;
+}
+
+.radio-btn-wrapper input:checked + .sort-btn-span {
+    background-color: var(--secondary);
+    color: white;
+    border-color: black;
+}
+
+.sort-buttons .radio-btn-wrapper:hover .sort-btn-span {
+    background-color: var(--secondary);
+    color: white;
+}
+
+.sort-actions {
+    display: flex;
+    border-top: 1px solid var(--primary);
+    padding-top: 15px;
+    gap: 10px;
+}
+
+.action-btn {
+    flex: 1;
+    padding: 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: bold;
+}
+
+.reset-btn {
+    background-color: lightgray;
+    border: 1px solid black;
+    color: black;
+    transition: all 0.3s ease-in-out;
+}
+
+.reset-btn:hover {
+    background-color: white;
+    color: black;
+}
+
+.apply-btn {
+    background-color: var(--secondary);
+    border: 1px solid black;
+    color: white;
+    transition: all 0.3s ease-in-out;
+}
+
+.apply-btn:hover {
+    background-color: var(--accent);
+    color: black;
+}
+
+.search-wrapper {
+    display: flex;
+    gap: 5px;
+    flex: 1;
+}
+
+.search-wrapper .search-bar {
+    flex: 1;
+    max-width: none;
+    width: 100%;
+}
+
+.search-wrapper .search-bar:hover {
+    border-color: var(--secondary);
+}
+
+/* Table Styles */
+.table-container {
+    background-color: white;
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    overflow-x: auto;
+}
+
+.customer-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 800px;
+}
+
+.customer-table th, .customer-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+    vertical-align: top;
+}
+
+.customer-table th {
+    background-color: var(--primary);
+    color: white;
+    font-weight: bold;
+    position: relative;
+    height: 40px;
+    vertical-align: middle;
+}
+
+.customer-table th .sort-icon-container {
+    display: inline-flex;
+    align-items: center;
+    margin-left: 5px;
+}
+
+.view-pic-btn {
+    width: 60%;
+    padding: 5px 0;
+    background-color: var(--secondary);
+    cursor: pointer;
+    font-family: inherit;
+    color: white;
+    display: block;
+    border: 1px solid black;
+    border-radius: 4px;
+    transition: all 0.3s ease-in-out;
+}
+
+.view-pic-btn:hover {
+    background-color: var(--accent);
+    color: var(--primary);
+}
+
+.pic-cell {
+    position: relative;
+}
+
+/* Styles for the profile picture popup bubble */
+.pic-bubble {
+    display: flex;
+    position: absolute;
+    transform: translateX(-50%) translateY(-10px);
+    background-color: white;
+    border: 1px solid var(--primary);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    width: 320px;
+    z-index: 1000;
+    padding: 15px;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    opacity: 0;
+    transition: all 0.3s ease-in-out;
+    visibility: hidden;
+}
+
+.pic-bubble.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+.pic-bubble-avatar {
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--primary);
+}
+
+.pic-bubble-actions {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+}
+
+.reset-pic-btn { background-color: lightgray; color: black; border: 1px solid black; }
+.change-pic-btn { background-color: var(--secondary); color: white; border: 1px solid black; }
+
+.action-cell {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.edit-btn, .delete-btn {
+    padding: 5px 0;
+    flex: 1;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    color: white;
+    font-family: inherit;
+    border: 1px solid black;;
+}
+
+.edit-btn {
+    background-color: #3498db;
+    transition: all 0.3s ease-in-out;
+}
+
+.edit-btn:hover {
+    background-color: #2980b9;
+}
+
+.delete-btn {
+    background-color: #e74c3c;
+    transition: all 0.3s ease-in-out;
+}
+
+.delete-btn:hover {
+    background-color: #c0392b;
+}
+
+/* Styles for the modal overlays (Add/Edit Customer forms) */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(128, 128, 128, 0.65);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+}
+
+.overlay.show {
+    opacity: 1;
+}
+
+.overlay-container {
+    background-color: white;
+    border-radius: 8px;
+    width: 100%;
+    max-width: 500px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    max-height: 90vh;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.overlay-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid var(--primary);
+    background-color: var(--accent);
+    border-radius: 8px 8px 0 0;
+}
+
+.overlay-header h2 {
+    margin: 0;
+    color: var(--primary);
+}
+
+.close-btn {
+    color: black;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: scale(1.3);
+    transition: color 0.3s ease-in-out;
+}
+
+.close-btn:hover {
+    color: var(--secondary);
+}
+
+.overlay-body {
+    padding: 20px 30px;
+    overflow-y: auto;
+}
+
+.overlay-body .input-group {
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+}
+.overlay-body .input-group label {
+    margin-bottom: 5px;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+.overlay-body .input-group input {
+    padding: 12px;
+    border-radius: 4px;
+    border: 1px solid black;
+    font-family: inherit;
+    transition: all 0.3s ease-in-out;
+}
+.overlay-body .input-group input:focus {
+    background-color: var(--accent);
+    outline: 3px solid var(--secondary);
+}
+.popup-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 25px;
+}

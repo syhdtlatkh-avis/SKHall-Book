@@ -1,0 +1,159 @@
+@import url('https://fonts.googleapis.com/css2?family=Tenor+Sans&display=swap');
+
+:root {
+    --text: #000000;
+    --background: #ffffff;
+    --primary: #0d563f;
+    --secondary: #09a77e;
+    --accent: #e5fce2;
+}
+
+body {
+    margin: 0;
+    font-family: "Tenor Sans", sans-serif;
+    font-weight: 400;
+    background-color: var(--accent);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.history-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    margin-bottom: 20px;
+    border-bottom: 3px solid var(--primary);
+    padding-bottom: 20px;
+}
+
+.page-title {
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+
+.history-container {
+    background-color: var(--background);
+    width: 90%;
+    height: 90vh;
+    padding: 20px 15px;
+    border-radius: 4px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    border: 1px solid var(--primary);
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+}
+
+.back-btn {
+    position: absolute;
+    left: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text);
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
+    text-decoration: none;
+    margin-bottom: 0;
+    width: fit-content;
+}
+
+.back-btn:hover {
+    color: var(--secondary);
+}
+
+.table-wrapper {
+    flex: 1;
+    overflow: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 1200px; /* Ensure table doesn't squish too much */
+}
+
+th {
+    text-align: left;
+    padding: 15px 10px;
+    border-bottom: none;
+    color: white;
+    font-weight: 700;
+    position: sticky;
+    top: 0;
+    background-color: var(--primary);
+}
+
+td {
+    padding: 15px 10px;
+    border: none;
+    vertical-align: top;
+}
+
+/* Accent background for even rows (considering pairs of data+decline rows) */
+tbody tr:nth-child(4n+3),
+tbody tr:nth-child(4n+4) {
+    background-color: var(--accent);
+}
+
+.status-badge {
+    padding: 4px 10px;
+    border-radius: 12px;
+    color: white;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: capitalize;
+    display: inline-block;
+    min-width: 70px;
+    text-align: center;
+}
+
+.status-pending {
+    background-color: #f39c12;
+}
+
+.status-approved {
+    background-color: #27ae60;
+}
+
+.status-rejected, .status-declined {
+    background-color: #e74c3c;
+}
+
+.status-cancelled {
+    background-color: #7f8c8d;
+}
+
+.view-reason-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    font-family: inherit;
+    font-size: 0.8rem;
+    margin-top: 5px;
+    width: 100%;
+    color: var(--text);
+}
+
+.view-reason-btn:hover {
+    color: var(--primary);
+}
+
+.view-reason-btn svg {
+    transition: transform 0.3s ease;
+}
+
+.view-reason-btn.active svg {
+    transform: rotate(180deg);
+}
